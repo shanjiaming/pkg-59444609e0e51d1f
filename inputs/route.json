@@ -1,0 +1,50 @@
+{
+  "name": "雾港夜邮",
+  "world": [3380, 540],
+  "viewport": [960, 540],
+  "start": [96, 421],
+  "dock": [3242, 225],
+  "physics": {
+    "tickHz": 120,
+    "speed": 246,
+    "thrust": 1530,
+    "brake": 2070,
+    "leap": 535,
+    "gravity": 1420,
+    "release": 274,
+    "grace": 12,
+    "buffer": 14,
+    "halfWidth": 11,
+    "bodyHeight": 34,
+    "breakDelay": 126,
+    "returnDelay": 288,
+    "lives": 3
+  },
+  "surfaces": [
+    { "tag": "quay", "x": 0, "y": 421, "w": 248, "style": "rock" },
+    { "tag": "tin", "x": 311, "y": 356, "w": 163, "style": "rock" },
+    { "tag": "pier", "x": 549, "y": 295, "w": 135, "style": "pier" },
+    { "tag": "east", "x": 769, "y": 354, "w": 142, "style": "ferry", "dx": 34, "period": 420 },
+    { "tag": "flag1", "x": 1001, "y": 382, "w": 226, "style": "rock", "save": 1100 },
+    { "tag": "tile", "x": 1300, "y": 310, "w": 104, "style": "glass" },
+    { "tag": "loft", "x": 1484, "y": 248, "w": 170, "style": "rock" },
+    { "tag": "cloud", "x": 1731, "y": 180, "w": 112, "style": "pier" },
+    { "tag": "basin", "x": 1726, "y": 305, "w": 168, "style": "pier" },
+    { "tag": "flag2", "x": 1980, "y": 374, "w": 170, "style": "rock", "save": 2060 },
+    { "tag": "up", "x": 2228, "y": 316, "w": 140, "style": "ferry", "dy": 22, "period": 360 },
+    { "tag": "chip", "x": 2444, "y": 260, "w": 120, "style": "glass" },
+    { "tag": "rain", "x": 2642, "y": 318, "w": 151, "style": "rock" },
+    { "tag": "ledge", "x": 2890, "y": 260, "w": 143, "style": "pier" },
+    { "tag": "tower", "x": 3100, "y": 225, "w": 280, "style": "rock" }
+  ],
+  "letters": [
+    [393, 317],
+    [1562, 158],
+    [2720, 232]
+  ],
+  "fireflies": [
+    [839, 265],
+    [1789, 143],
+    [2506, 176]
+  ]
+}

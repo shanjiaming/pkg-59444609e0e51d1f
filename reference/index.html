@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>雾港夜邮 · 雾港灯塔节</title>
+    <link rel="stylesheet" href="night.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand">
+          <svg
+            viewBox="0 0 52 52"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.6"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="26" cy="26" r="23" />
+            <circle cx="26" cy="26" r="20" stroke-dasharray="1 4" />
+            <path d="M18 39L22 17H30L34 39M14 39H38M18 18H34L26 10ZM21 26L31 22M20 34L32 29" />
+          </svg>
+          <div><span>雾港灯塔节</span><small>LIGHTHOUSE POST</small></div>
+        </div>
+        <div class="actions">
+          <button id="sound" aria-label="切换声音" aria-pressed="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 9H7L12 5V19L7 15H3ZM16 8Q20 12 16 16M19 5Q26 12 19 19" /></svg
+            ><span>声音开</span>
+          </button>
+          <button id="pause" disabled>
+            <svg viewBox="0 0 24 24"><path d="M8 6V18M16 6V18" stroke-width="4" /></svg
+            ><span>暂停</span>
+          </button>
+          <button id="redo" aria-label="重新开始">
+            <svg viewBox="0 0 24 24"><path d="M3 4V10H9M4 9A8.5 8.5 0 1 1 4 16" /></svg
+            ><span>重开</span>
+          </button>
+        </div>
+      </header>
+      <section class="stage">
+        <canvas
+          id="view"
+          width="1440"
+          height="810"
+          aria-label="雾港夜邮 横向平台跳跃，收齐三封信后到右端灯塔"
+        ></canvas>
+        <div id="hud" hidden>
+          <div class="list">
+            <span id="life">♥ ♥ ♥</span><span>信件 <b id="mail">0/3</b></span
+            ><span>夜萤 <b id="bugs">0/3</b></span>
+          </div>
+          <div id="timer">00:00.0</div>
+        </div>
+        <div id="progress" hidden>
+          <div></div>
+          <div></div>
+          <div></div>
+          <b>⚑</b><b>⚑</b><i></i>
+        </div>
+        <div class="title" id="card" aria-live="polite">
+          <small id="over">01　/　晚班航线</small>
+          <h1 id="headline">雾港夜邮</h1>
+          <p id="msg">越过海湾，收齐 3 封信，送到东岸灯塔。</p>
+          <button id="start">出发 <i>➜</i></button>
+        </div>
+        <div id="toast" role="status"></div>
+      </section>
+      <div class="pad" aria-label="触屏操作">
+        <button data-key="left" aria-label="左移">←</button
+        ><button data-key="right" aria-label="右移">→</button
+        ><button data-key="jump">跳跃 ↑</button>
+      </div>
+      <section class="instructions">
+        <div>
+          <strong>操作</strong> <span><kbd>←</kbd> <kbd>→</kbd> 移动</span
+          ><span><kbd>空格</kbd> 按住跳高</span><span><kbd>P</kbd> 暂停</span
+          ><span><kbd>R</kbd> 重开</span>
+        </div>
+        <p><strong>夜班提示</strong>青蓝浮台会移动，橙色裂板会断。落到旗台即可存档。</p>
+      </section>
+      <footer>沿途的 3 只夜萤可提升评价。掉进海里失去一颗心，已收集的物品会保留。</footer>
+    </main>
+    <script src="route.js"></script>
+    <script src="tide.js"></script>
+    <script src="harbour.js"></script>
+    <script src="foley.js"></script>
+    <script src="effects.js"></script>
+    <script src="night.js"></script>
+  </body>
+</html>

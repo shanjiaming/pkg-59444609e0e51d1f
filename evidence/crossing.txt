@@ -1,0 +1,8 @@
+loss lost ticks 576 lives 0 mail 0 lights 0 blocked none
+full won ticks 1685 lives 3 mail 3 lights 3 blocked none
+bare won ticks 1598 lives 3 mail 3 lights 1 blocked none
+turn won ticks 3238 lives 3 mail 3 lights 3 blocked 1526
+recover won ticks 1809 lives 2 mail 3 lights 2 blocked none
+leap px 29.66 98.56
+PASS 40 routes • contact, collection, reversal, jump grace/buffer, snapshot isolation, pause, reset, falling, fragile timeout, XY carrier periods
+PASS timed rebuild, second checkpoint, full collection after rescue, airborne gate rejected

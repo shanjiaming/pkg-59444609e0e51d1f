@@ -1,0 +1,4 @@
+Chromium 151.0.7922.34 Playwright 1.63.0 Node v26.5.0
+Full collection at 30 controlled display callbacks per simulated second • other stages real time
+keyboard won 1687 ticks • lives 3 mail 3 lights 3 • input events 33 longest sampling gap 4 ticks
+PASS offline • pause/resume • sound toggle • loss • restart • completion • reset • pointer capture • touch • blur • five viewports • no page errors

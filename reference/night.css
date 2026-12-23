@@ -1,0 +1,491 @@
+* {
+  box-sizing: border-box;
+}
+html {
+  background: #071525;
+  color-scheme: dark;
+}
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: radial-gradient(ellipse at 60% 0%, #173553 0%, #08192b 59%, #071525 92%);
+  font:
+    500 15px system-ui,
+    sans-serif;
+  color: #f7eed8;
+  display: grid;
+  place-items: center;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+main {
+  width: min(1152px, 94vw, calc((100svh - 205px) * 16 / 9));
+  padding: 16px 0 26px;
+}
+header,
+.brand,
+.actions,
+.actions button,
+.pad,
+.instructions,
+.instructions div {
+  display: flex;
+  align-items: center;
+}
+header,
+.instructions {
+  justify-content: space-between;
+}
+header {
+  margin: 0 0 16px;
+  gap: 10px;
+}
+.brand {
+  gap: 10px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  font-size: 18px;
+}
+.brand svg {
+  width: 45px;
+  color: #f7ce82;
+}
+.brand small {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 2.65px;
+  color: #7fb3bd;
+}
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+  background: none;
+  color: inherit;
+  font: inherit;
+  border: 1px solid #80c6c53d;
+  transition:
+    background-color 0.12s,
+    transform 0.12s;
+  border-radius: 10px;
+}
+button:focus-visible {
+  outline: 3px solid #ffdf8b;
+  outline-offset: 3px;
+}
+button:disabled {
+  opacity: 0.47;
+  cursor: default;
+}
+button:hover:not(:disabled) {
+  background: #608abb26;
+}
+button:active:not(:disabled),
+button.down {
+  transform: translateY(2px);
+  background: #e699654f;
+}
+.actions {
+  gap: 9px;
+}
+.actions button {
+  gap: 6px;
+  padding: 9px 13px;
+  font-size: 14px;
+}
+.actions svg {
+  width: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#sound[aria-pressed="false"] {
+  color: #96a6b4;
+}
+.stage {
+  position: relative;
+  container-type: inline-size;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow:
+    0 22px 50px #040c1b66,
+    0 0 0 1px #71b8c34a;
+  background: #152445;
+}
+canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+}
+.title {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 74% 75% at 10% 22%, #101832b3, #0b153185 42%, #0b153100 86%);
+  padding: 6.7cqw 0 0 6.5cqw;
+  pointer-events: none;
+}
+.title small {
+  display: flex;
+  align-items: center;
+  gap: 1.1cqw;
+  font-size: 1.45cqw;
+  color: #ffdd91;
+  letter-spacing: 0.27cqw;
+  font-weight: 800;
+}
+.title small:before {
+  content: "";
+  display: inline-block;
+  width: 3.3cqw;
+  height: 0.18cqw;
+  background: #ffdd91;
+}
+h1 {
+  font-size: 7cqw;
+  font-weight: 1000;
+  letter-spacing: 0.55cqw;
+  margin: 0.65cqw 0 0;
+  color: #fff1ce;
+  text-shadow:
+    0 0.34cqw 0 #6b4455,
+    0 0.2cqw 2cqw #18204e85;
+  line-height: 1.3;
+}
+p {
+  margin: 0;
+}
+.title p {
+  font-size: 1.83cqw;
+  text-shadow: 0 1px 6px #081327;
+  margin: 1.2cqw 0 2.7cqw;
+  font-weight: 650;
+}
+#start {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5cqw;
+  font-size: 2cqw;
+  font-weight: 800;
+  background: #ffd27a;
+  border: 0;
+  color: #211f36;
+  border-radius: 3.2cqw;
+  padding: 1.1cqw 3.2cqw;
+  box-shadow:
+    0 0.38cqw 0 #bc6b4f,
+    0 1cqw 3cqw #21213c70;
+}
+#start i {
+  font-style: normal;
+}
+#start:hover {
+  background: #ffe6a1;
+}
+#hud {
+  position: absolute;
+  top: 3%;
+  left: 2%;
+  width: 96%;
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 1.8cqw;
+  color: #d0e9ec;
+  font-variant-numeric: tabular-nums;
+}
+#hud div {
+  display: flex;
+  gap: 2cqw;
+  align-items: center;
+  padding: 0.72cqw 1.45cqw;
+  background: #0c1a34df;
+  border: 1px solid #83b9c352;
+  border-radius: 1cqw;
+}
+#hud b {
+  color: #ffdd8a;
+}
+#life {
+  color: #ff9786;
+  letter-spacing: 0.1cqw;
+}
+#timer {
+  color: #fff1d2;
+}
+#progress {
+  position: absolute;
+  height: 0.4cqw;
+  width: 76%;
+  bottom: 4%;
+  left: 12%;
+  background: #456a78;
+  border-radius: 0.2cqw;
+}
+#progress div {
+  position: absolute;
+  width: 0.99cqw;
+  height: 0.99cqw;
+  border: 1px solid #ffda96;
+  background: #1d2840;
+  transform: rotate(45deg) translate(-20%, -20%);
+  border-radius: 0.1cqw;
+}
+#progress b {
+  position: absolute;
+  bottom: 0.5cqw;
+  font-size: 1.7cqw;
+  line-height: 1;
+  color: #ffe7bc;
+}
+#progress i {
+  display: block;
+  position: absolute;
+  width: 1.5cqw;
+  height: 1.5cqw;
+  left: 0;
+  top: 50%;
+  background: white;
+  border: 0.3cqw solid #2e5362;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+#toast {
+  position: absolute;
+  bottom: 11%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #091835ed;
+  border-radius: 2cqw;
+  color: #ffeece;
+  font-weight: bold;
+  padding: 1cqw 2.2cqw;
+  font-size: 1.9cqw;
+  white-space: nowrap;
+}
+#toast:empty,
+[hidden] {
+  display: none !important;
+}
+.pad {
+  display: none;
+  gap: 10px;
+  margin-top: 14px;
+}
+.pad button {
+  min-height: 58px;
+  padding: 10px 24px;
+  font-size: 23px;
+  font-weight: 800;
+  touch-action: none;
+  background: #28485a;
+}
+.pad button.down {
+  background: #4c8692;
+}
+.pad [data-key="jump"] {
+  margin-left: auto;
+  color: #ffdf91;
+  border-color: #d4af6859;
+}
+.instructions {
+  font-size: 14px;
+  color: #bed1dc;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 21px;
+  line-height: 1.75;
+}
+.instructions div {
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.instructions strong {
+  color: #ffe6b0;
+  font-size: 14px;
+}
+.instructions p strong {
+  margin-right: 13px;
+}
+kbd {
+  font: 600 13px system-ui;
+  border: 1px solid #3a5972;
+  border-bottom-width: 3px;
+  padding: 2px 6px;
+  background: #173049;
+  border-radius: 5px;
+  white-space: nowrap;
+  color: #f6f4e7;
+}
+footer {
+  color: #89a5b6;
+  line-height: 1.6;
+  font-size: 13px;
+  border-top: 1px solid #80c6c52a;
+  margin-top: 18px;
+  padding-top: 14px;
+}
+@media (max-aspect-ratio: 4/3), (max-width: 800px) {
+  main {
+    width: min(96vw, 1050px);
+  }
+}
+@media (pointer: coarse), (max-width: 850px) {
+  .pad {
+    display: flex;
+  }
+  .instructions div {
+    display: none;
+  }
+  .instructions {
+    margin-top: 18px;
+  }
+  .instructions p:after {
+    content: " 按住跳跃可跳得更高。";
+  }
+}
+@media (max-width: 650px) {
+  body {
+    place-items: start center;
+  }
+  main {
+    width: 96vw;
+    padding: 18px 0;
+  }
+  .brand {
+    gap: 6px;
+    font-size: 13px;
+    letter-spacing: 1px;
+  }
+  .brand small {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+  .brand svg {
+    width: 34px;
+  }
+  .actions {
+    gap: 4px;
+  }
+  .actions button {
+    padding: 9px;
+    gap: 4px;
+    min-height: 42px;
+    font-size: 12px;
+  }
+  .actions button span {
+    display: none;
+  }
+  .actions button#sound span {
+    display: inline;
+  }
+  .stage {
+    border-radius: 10px;
+  }
+  .title {
+    background: linear-gradient(#0e142d87 26%, #0f142c00 80%);
+  }
+  .pad {
+    gap: 8px;
+  }
+  .pad button {
+    font-size: 19px;
+    padding: 8px 20px;
+  }
+  .instructions,
+  footer {
+    padding-inline: 7px;
+  }
+  #hud {
+    font-size: 2.7cqw;
+  }
+  .title {
+    padding: 5cqw 0 0 5cqw;
+  }
+  .title small {
+    font-size: 2.55cqw;
+  }
+  .title p {
+    font-size: 3.23cqw;
+  }
+  .title h1 {
+    font-size: 7.85cqw;
+  }
+  #start {
+    font-size: 3.8cqw;
+    padding: 1.8cqw 4.5cqw;
+    border-radius: 6cqw;
+    min-height: 34px;
+  }
+  #toast {
+    font-size: 3cqw;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  body {
+    place-items: center;
+  }
+  .brand,
+  .instructions,
+  footer {
+    display: none;
+  }
+  main {
+    width: min(100vw, 177.777svh);
+    padding: 0;
+    position: relative;
+  }
+  .stage {
+    border-radius: 0;
+  }
+  header {
+    position: absolute;
+    z-index: 2;
+    right: 1%;
+    top: 1%;
+    margin: 0;
+  }
+  .actions {
+    gap: 4px;
+  }
+  .actions button {
+    min-height: 32px;
+    padding: 7px;
+    background: #0b1933db;
+  }
+  .actions button span,
+  .actions button#sound span {
+    display: none;
+  }
+  #hud {
+    left: 1%;
+    top: 1%;
+    width: 65%;
+    font-size: 2.3cqw;
+  }
+  .pad {
+    position: absolute;
+    bottom: 1.8%;
+    left: 1.5%;
+    width: 97%;
+    pointer-events: none;
+    display: flex;
+  }
+  .pad button {
+    pointer-events: auto;
+    font-size: 17px;
+    padding: 6px 19px;
+    min-height: 46px;
+    background: #0d1f39db;
+  }
+  .pad button.down {
+    background: #4c8692;
+  }
+  #progress {
+    width: 46%;
+    left: 30%;
+  }
+}
